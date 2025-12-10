@@ -1,0 +1,200 @@
+{
+  "4526ebfb4fc34e2bb268e1504f31dbb6": {
+    "id": "4526ebfb4fc34e2bb268e1504f31dbb6",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\f006fb5d1bae4c80bb9fc271d53fe177_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "finished",
+    "created_at": 1764972071.0463579,
+    "result": {
+      "nodes_count": 4,
+      "edges_count": 0,
+      "nodes_path": "D:\\PharmaTrace\\backend\\app\\data\\nodes.json",
+      "edges_path": "D:\\PharmaTrace\\backend\\app\\data\\edges.json",
+      "raw_summary": "D:\\PharmaTrace\\backend\\app\\data\\raw_summary.json"
+    }
+  },
+  "ec52d682bead4ce2b7b6b8a13e7705f9": {
+    "id": "ec52d682bead4ce2b7b6b8a13e7705f9",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\412dd8bca2854722a4841c3864302f3a_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1764974309.2959578,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "d1396a4d168842ea83a35352ad18dbcf": {
+    "id": "d1396a4d168842ea83a35352ad18dbcf",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\c0fb256cd83d4e6abcb79c242a46413a_Pharmaceutical supply chain set.csv",
+    "status": "failed",
+    "created_at": 1765048688.8304114,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "16fa94221bf74fab9bc2569ebca5b917": {
+    "id": "16fa94221bf74fab9bc2569ebca5b917",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\79031a1fd34f4040ae2685e63547ce5f_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765050961.4075186,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "9d53e7dfc2624137ab35e7d063cc8c4e": {
+    "id": "9d53e7dfc2624137ab35e7d063cc8c4e",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\650a0897f64d4fe0a19c418d5dbc8c4f_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765050973.5455475,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "8f3f369c25fe4a218fca88659524f138": {
+    "id": "8f3f369c25fe4a218fca88659524f138",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\54171801ab9b4b35b872099490818c69_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765051004.47782,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "f71d21e22cf24be2abf5fce2cb4c928c": {
+    "id": "f71d21e22cf24be2abf5fce2cb4c928c",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\277bdf5bb520485bb3d8a1d7f9577494_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765051008.5153716,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "ae154e5a7d8947948d6946c62b8d72b2": {
+    "id": "ae154e5a7d8947948d6946c62b8d72b2",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\2b8d1a0b8d484011a05f51c0feada18e_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765051419.4716759,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "4e753bdadaae48418d1bbd24597ecd2a": {
+    "id": "4e753bdadaae48418d1bbd24597ecd2a",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\6e7ae2c551fd43d6852e166637e3491c_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765052195.8029132,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "e1d89dd23a8c4dfdb96dbe30836dc700": {
+    "id": "e1d89dd23a8c4dfdb96dbe30836dc700",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\4375e745c7574967b768eca3a6fa3b25_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765052337.9226394,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "7b05493a261c4d6b82db6a0a5a3c8820": {
+    "id": "7b05493a261c4d6b82db6a0a5a3c8820",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\a7372cf3124d4aff8d6055f0b60fbf85_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765054666.6473017,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "a5f8453dc48e4aa7a452335f370f4393": {
+    "id": "a5f8453dc48e4aa7a452335f370f4393",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\53acd3acc31a4311ba232f4f89a2966a_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "created_at": 1765054824.0269814,
+    "result": null,
+    "error": "There is no current event loop in thread 'AnyIO worker thread'."
+  },
+  "431c85f672b842488ec51804389f9585": {
+    "id": "431c85f672b842488ec51804389f9585",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "error": "'Medicine'"
+  },
+  "132d4d8cff3f47938328dd92d85e1bc0": {
+    "id": "132d4d8cff3f47938328dd92d85e1bc0",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "error": "'Medicine'"
+  },
+  "caddac01b8f740df86650190597d9a41": {
+    "id": "caddac01b8f740df86650190597d9a41",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\2e2394055798413d9480efffb3e0bfa7_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "error": "'Medicine'"
+  },
+  "64f5d09a879f4f45b51a01b7edcb27ac": {
+    "id": "64f5d09a879f4f45b51a01b7edcb27ac",
+    "filename": "Pharmaceutical Supply Chain Optimization.xlsx",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\774dbdf21dbf496ca16cf40bb5f8df39_Pharmaceutical Supply Chain Optimization.xlsx",
+    "status": "failed",
+    "error": "Missing required column: Supplier"
+  },
+  "2c799c3aac094671a428e8a90ab993b2": {
+    "id": "2c799c3aac094671a428e8a90ab993b2",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\fbe5aa90dfc54b688e28ab3588475a16_Pharmaceutical supply chain set.csv",
+    "status": "failed",
+    "error": "Excel file format cannot be determined, you must specify an engine manually."
+  },
+  "1ddfa4948f6c422c8cfca47e49eb508d": {
+    "id": "1ddfa4948f6c422c8cfca47e49eb508d",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\8c1dad0b05154dd78e98c0fa634afdc7_Pharmaceutical supply chain set.csv",
+    "status": "failed",
+    "error": "Missing required column: Revenue"
+  },
+  "a7c81b350ac94095b11e9e9304b40015": {
+    "id": "a7c81b350ac94095b11e9e9304b40015",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\3deaef42cb514847bc97f21fd3b95584_Pharmaceutical supply chain set.csv",
+    "status": "failed",
+    "error": "invalid literal for int() with base 10: 'Ongoing'"
+  },
+  "be30f53b42884da8a6e03ba345bac8be": {
+    "id": "be30f53b42884da8a6e03ba345bac8be",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\58af33dddd98433b9b90837470452dd1_Pharmaceutical supply chain set.csv",
+    "status": "finished",
+    "result": {
+      "nodes_count": 49,
+      "edges_count": 48
+    }
+  },
+  "0ca07bc967af4620ba0e1c339afe7ec8": {
+    "id": "0ca07bc967af4620ba0e1c339afe7ec8",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\4d341c4762a74535a63c2471f19addfa_Pharmaceutical supply chain set.csv",
+    "status": "finished",
+    "result": {
+      "nodes_count": 49,
+      "edges_count": 48
+    }
+  },
+  "ff33558b3f2f458eae8579091bb9e90f": {
+    "id": "ff33558b3f2f458eae8579091bb9e90f",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\202d0d4984774b48aaa56e889eae2eb8_Pharmaceutical supply chain set.csv",
+    "status": "running"
+  },
+  "35fbd1613acd4aac86a966bd53793fa5": {
+    "id": "35fbd1613acd4aac86a966bd53793fa5",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\b7cf1779092a47ee924ee8164f5fd587_Pharmaceutical supply chain set.csv",
+    "status": "running"
+  },
+  "22acc4f83fd040b7aa84ad4f7db89f42": {
+    "id": "22acc4f83fd040b7aa84ad4f7db89f42",
+    "filename": "Pharmaceutical supply chain set.csv",
+    "saved_path": "D:\\PharmaTrace\\backend\\app\\uploads\\d278d2de2b184188a67838d28809c891_Pharmaceutical supply chain set.csv",
+    "status": "running"
+  }
+}

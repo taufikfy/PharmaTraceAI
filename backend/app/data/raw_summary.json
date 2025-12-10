@@ -1,0 +1,43 @@
+{
+  "Sheet1": {
+    "columns": [
+      "Drug",
+      "Demand_Forecast",
+      "Optimal_Stock_Level",
+      "Restocking_Strategy"
+    ],
+    "nrows": 100000,
+    "head": [
+      {
+        "Drug": "Metformin",
+        "Demand_Forecast": 7750,
+        "Optimal_Stock_Level": 4753,
+        "Restocking_Strategy": "Monthly"
+      },
+      {
+        "Drug": "Lisinopril",
+        "Demand_Forecast": 5136,
+        "Optimal_Stock_Level": 9965,
+        "Restocking_Strategy": "Quarterly"
+      },
+      {
+        "Drug": "Metformin",
+        "Demand_Forecast": 3183,
+        "Optimal_Stock_Level": 2933,
+        "Restocking_Strategy": "Monthly"
+      },
+      {
+        "Drug": "Insulin",
+        "Demand_Forecast": 2332,
+        "Optimal_Stock_Level": 3927,
+        "Restocking_Strategy": "Monthly"
+      },
+      {
+        "Drug": "Atorvastatin",
+        "Demand_Forecast": 3522,
+        "Optimal_Stock_Level": 6812,
+        "Restocking_Strategy": "Monthly"
+      }
+    ]
+  }
+}

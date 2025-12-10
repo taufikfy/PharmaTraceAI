@@ -1,0 +1,443 @@
+[
+  {
+    "id": "1",
+    "Activity": "Drug Discovery",
+    "Stage": "Research & Development",
+    "description": "Researching potential compounds locally",
+    "cost": 1200000.0,
+    "revenue": 0.0,
+    "time": 365.0
+  },
+  {
+    "id": "2",
+    "Activity": "Clinical Trials",
+    "Stage": "Research & Development",
+    "description": "Conducting trials with local participants",
+    "cost": 4500000.0,
+    "revenue": 0.0,
+    "time": 730.0
+  },
+  {
+    "id": "3",
+    "Activity": "Preclinical Studies",
+    "Stage": "Research & Development",
+    "description": "Laboratory studies before human trials",
+    "cost": 800.0,
+    "revenue": 0.0,
+    "time": 180.0
+  },
+  {
+    "id": "4",
+    "Activity": "Regulatory Approval",
+    "Stage": "Research & Development",
+    "description": "Submitting for drug approval from authorities",
+    "cost": 300.0,
+    "revenue": 0.0,
+    "time": 180.0
+  },
+  {
+    "id": "5",
+    "Activity": "Clinical Trial Design",
+    "Stage": "Research & Development",
+    "description": "Designing the structure of clinical trials",
+    "cost": 500.0,
+    "revenue": 0.0,
+    "time": 90.0
+  },
+  {
+    "id": "6",
+    "Activity": "Production",
+    "Stage": "Manufacturing",
+    "description": "Manufacturing medicines locally",
+    "cost": 1800000.0,
+    "revenue": 0.0,
+    "time": 180.0
+  },
+  {
+    "id": "7",
+    "Activity": "Quality Control",
+    "Stage": "Manufacturing",
+    "description": "Testing products for compliance",
+    "cost": 400.0,
+    "revenue": 0.0,
+    "time": 60.0
+  },
+  {
+    "id": "8",
+    "Activity": "Packaging",
+    "Stage": "Manufacturing",
+    "description": "Packaging of finished products",
+    "cost": 250.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "9",
+    "Activity": "API Sourcing",
+    "Stage": "Manufacturing",
+    "description": "Sourcing Active Pharmaceutical Ingredients",
+    "cost": 600.0,
+    "revenue": 0.0,
+    "time": 60.0
+  },
+  {
+    "id": "10",
+    "Activity": "Training",
+    "Stage": "Manufacturing",
+    "description": "Training staff on production techniques",
+    "cost": 100.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "11",
+    "Activity": "Logistics",
+    "Stage": "Distribution",
+    "description": "Transporting products across the country",
+    "cost": 250.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "12",
+    "Activity": "Warehousing",
+    "Stage": "Distribution",
+    "description": "Storing products before distribution",
+    "cost": 150.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "13",
+    "Activity": "Cold Chain Management",
+    "Stage": "Distribution",
+    "description": "Managing temperature-sensitive products",
+    "cost": 200.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "14",
+    "Activity": "Inventory Management",
+    "Stage": "Distribution",
+    "description": "Managing stock levels in warehouses",
+    "cost": 100.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "15",
+    "Activity": "Wholesale",
+    "Stage": "Sales",
+    "description": "Selling to pharmacies and hospitals",
+    "cost": 0.0,
+    "revenue": 8000000.0,
+    "time": 0.0
+  },
+  {
+    "id": "16",
+    "Activity": "Retail",
+    "Stage": "Sales",
+    "description": "Direct sales to consumers in pharmacies",
+    "cost": 0.0,
+    "revenue": 15000000.0,
+    "time": 0.0
+  },
+  {
+    "id": "17",
+    "Activity": "Online Sales",
+    "Stage": "Sales",
+    "description": "E-commerce platform for drug sales",
+    "cost": 0.0,
+    "revenue": 5000000.0,
+    "time": 0.0
+  },
+  {
+    "id": "18",
+    "Activity": "Exporting",
+    "Stage": "Sales",
+    "description": "Selling products to neighboring countries",
+    "cost": 0.0,
+    "revenue": 4000000.0,
+    "time": 0.0
+  },
+  {
+    "id": "19",
+    "Activity": "Direct Sales",
+    "Stage": "Sales",
+    "description": "Direct sales to clinics and health facilities",
+    "cost": 0.0,
+    "revenue": 3000000.0,
+    "time": 0.0
+  },
+  {
+    "id": "20",
+    "Activity": "Pharmacovigilance",
+    "Stage": "Post-Market",
+    "description": "Monitoring drug safety post-launch",
+    "cost": 150.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "21",
+    "Activity": "Adverse Event Reporting",
+    "Stage": "Post-Market",
+    "description": "Collecting and reporting adverse events",
+    "cost": 50.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "22",
+    "Activity": "Market Research",
+    "Stage": "Post-Market",
+    "description": "Understanding consumer preferences",
+    "cost": 100.0,
+    "revenue": 0.0,
+    "time": 90.0
+  },
+  {
+    "id": "23",
+    "Activity": "Product Recall Management",
+    "Stage": "Post-Market",
+    "description": "Managing product recalls if necessary",
+    "cost": 75.0,
+    "revenue": 0.0,
+    "time": 60.0
+  },
+  {
+    "id": "24",
+    "Activity": "Collaboration with Universities",
+    "Stage": "Research & Development",
+    "description": "Partnering for research initiatives",
+    "cost": 200.0,
+    "revenue": 0.0,
+    "time": 180.0
+  },
+  {
+    "id": "25",
+    "Activity": "Ethical Approval",
+    "Stage": "Research & Development",
+    "description": "Obtaining ethical approval for trials",
+    "cost": 100.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "26",
+    "Activity": "Maintenance",
+    "Stage": "Manufacturing",
+    "description": "Regular maintenance of manufacturing equipment",
+    "cost": 80.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "27",
+    "Activity": "Waste Management",
+    "Stage": "Manufacturing",
+    "description": "Proper disposal of pharmaceutical waste",
+    "cost": 120.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "28",
+    "Activity": "Compliance Audits",
+    "Stage": "Distribution",
+    "description": "Ensuring compliance with regulations",
+    "cost": 70.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "29",
+    "Activity": "Trade Marketing",
+    "Stage": "Sales",
+    "description": "Promotional activities to support sales",
+    "cost": 200.0,
+    "revenue": 0.0,
+    "time": 60.0
+  },
+  {
+    "id": "30",
+    "Activity": "Customer Relationship Management",
+    "Stage": "Sales",
+    "description": "Managing relationships with healthcare providers",
+    "cost": 150.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "31",
+    "Activity": "Continuous Improvement",
+    "Stage": "Post-Market",
+    "description": "Ongoing evaluation of processes and outcomes",
+    "cost": 100.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "32",
+    "Activity": "Market Entry Strategy",
+    "Stage": "Research & Development",
+    "description": "Developing strategies for entering new markets",
+    "cost": 150.0,
+    "revenue": 0.0,
+    "time": 90.0
+  },
+  {
+    "id": "33",
+    "Activity": "Product Development",
+    "Stage": "Manufacturing",
+    "description": "Developing new formulations",
+    "cost": 500.0,
+    "revenue": 0.0,
+    "time": 180.0
+  },
+  {
+    "id": "34",
+    "Activity": "Labeling",
+    "Stage": "Manufacturing",
+    "description": "Ensuring proper labeling of products",
+    "cost": 50.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "35",
+    "Activity": "Freight Forwarding",
+    "Stage": "Distribution",
+    "description": "Managing international shipments",
+    "cost": 300.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "36",
+    "Activity": "Key Account Management",
+    "Stage": "Sales",
+    "description": "Managing major customer accounts",
+    "cost": 200.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "37",
+    "Activity": "Risk Management",
+    "Stage": "Post-Market",
+    "description": "Identifying and mitigating risks",
+    "cost": 80.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "38",
+    "Activity": "Networking with Stakeholders",
+    "Stage": "Research & Development",
+    "description": "Engaging with industry stakeholders",
+    "cost": 50.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "39",
+    "Activity": "Production Planning",
+    "Stage": "Manufacturing",
+    "description": "Planning production schedules",
+    "cost": 100.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "40",
+    "Activity": "Contract Management",
+    "Stage": "Distribution",
+    "description": "Managing contracts with distributors",
+    "cost": 60.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "41",
+    "Activity": "Product Training",
+    "Stage": "Sales",
+    "description": "Training staff on product features",
+    "cost": 75.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "42",
+    "Activity": "Sales Forecasting",
+    "Stage": "Sales",
+    "description": "Analyzing sales data for future predictions",
+    "cost": 50.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "43",
+    "Activity": "Stakeholder Feedback",
+    "Stage": "Post-Market",
+    "description": "Collecting feedback from healthcare providers",
+    "cost": 40.0,
+    "revenue": 0.0,
+    "time": 60.0
+  },
+  {
+    "id": "44",
+    "Activity": "Innovation Workshops",
+    "Stage": "Research & Development",
+    "description": "Conducting workshops for new ideas",
+    "cost": 100.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "45",
+    "Activity": "Supply Chain Management",
+    "Stage": "Manufacturing",
+    "description": "Managing the supply chain for efficiency",
+    "cost": 120.0,
+    "revenue": 0.0,
+    "time": 60.0
+  },
+  {
+    "id": "46",
+    "Activity": "Distribution Strategy",
+    "Stage": "Distribution",
+    "description": "Developing strategies for efficient distribution",
+    "cost": 80.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "47",
+    "Activity": "Pricing Strategy",
+    "Stage": "Sales",
+    "description": "Setting competitive prices for products",
+    "cost": 70.0,
+    "revenue": 0.0,
+    "time": 30.0
+  },
+  {
+    "id": "48",
+    "Activity": "Community Engagement",
+    "Stage": "Post-Market",
+    "description": "Engaging with the community on health issues",
+    "cost": 60.0,
+    "revenue": 0.0,
+    "time": 0.0
+  },
+  {
+    "id": "49",
+    "Activity": "Technology Transfer",
+    "Stage": "Research & Development",
+    "description": "Transferring technology from labs to production",
+    "cost": 150.0,
+    "revenue": 0.0,
+    "time": 90.0
+  }
+]

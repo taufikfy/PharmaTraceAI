@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "type": "warning",
+    "stage": "Manufacturing",
+    "message": "Unusual spike detected in ingredient sourcing.",
+    "value": 87
+  }
+]

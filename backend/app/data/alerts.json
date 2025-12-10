@@ -1,0 +1,314 @@
+[
+  {
+    "type": "ml_anomaly",
+    "node": "1",
+    "severity": "high",
+    "score": 0.03889939956018784,
+    "message": "ML anomaly (IsolationForest)"
+  },
+  {
+    "type": "ml_anomaly",
+    "node": "2",
+    "severity": "high",
+    "score": 0.14989289788278248,
+    "message": "ML anomaly (IsolationForest)"
+  },
+  {
+    "type": "ml_anomaly",
+    "node": "6",
+    "severity": "high",
+    "score": 0.11083911859204387,
+    "message": "ML anomaly (IsolationForest)"
+  },
+  {
+    "type": "ml_anomaly",
+    "node": "15",
+    "severity": "high",
+    "score": 0.07102083882785304,
+    "message": "ML anomaly (IsolationForest)"
+  },
+  {
+    "type": "ml_anomaly",
+    "node": "16",
+    "severity": "high",
+    "score": 0.02074309299292887,
+    "message": "ML anomaly (IsolationForest)"
+  },
+  {
+    "type": "ml_anomaly",
+    "node": "49",
+    "severity": "high",
+    "score": 0.01591514366125968,
+    "message": "ML anomaly (IsolationForest)"
+  },
+  {
+    "type": "isolated_node",
+    "node": "1",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "2",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "3",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "4",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "5",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "7",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "8",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "9",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "10",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "12",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "13",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "14",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "16",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "17",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "18",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "19",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "21",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "22",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "23",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "24",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "25",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "26",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "27",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "28",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "29",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "30",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "31",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "32",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "33",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "34",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "35",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "36",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "37",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "38",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "39",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "40",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "41",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "42",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "43",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "44",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "isolated_node",
+    "node": "48",
+    "severity": "medium",
+    "message": "No connections"
+  },
+  {
+    "type": "high_cost_no_revenue",
+    "node": "1",
+    "severity": "high",
+    "message": "High cost, zero revenue"
+  },
+  {
+    "type": "high_cost_no_revenue",
+    "node": "2",
+    "severity": "high",
+    "message": "High cost, zero revenue"
+  },
+  {
+    "type": "slow_stage",
+    "node": "2",
+    "severity": "medium",
+    "message": "Stage time 730.0 days"
+  },
+  {
+    "type": "high_cost_no_revenue",
+    "node": "6",
+    "severity": "high",
+    "message": "High cost, zero revenue"
+  }
+]

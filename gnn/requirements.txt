@@ -1,0 +1,6 @@
+torch>=2.0.0
+dgl>=1.2.0
+numpy
+pandas
+scikit-learn
+tqdm

@@ -1,0 +1,590 @@
+{
+    "nodes": [
+        {
+            "id": "Research & Development",
+            "label": "Research & Development",
+            "type": "stage"
+        },
+        {
+            "id": "Manufacturing",
+            "label": "Manufacturing",
+            "type": "stage"
+        },
+        {
+            "id": "Distribution",
+            "label": "Distribution",
+            "type": "stage"
+        },
+        {
+            "id": "Sales",
+            "label": "Sales",
+            "type": "stage"
+        },
+        {
+            "id": "Post-Market",
+            "label": "Post-Market",
+            "type": "stage"
+        },
+        {
+            "id": "Drug Discovery",
+            "label": "Drug Discovery",
+            "type": "activity",
+            "description": "Researching potential compounds locally"
+        },
+        {
+            "id": "Clinical Trials",
+            "label": "Clinical Trials",
+            "type": "activity",
+            "description": "Conducting trials with local participants"
+        },
+        {
+            "id": "Preclinical Studies",
+            "label": "Preclinical Studies",
+            "type": "activity",
+            "description": "Laboratory studies before human trials"
+        },
+        {
+            "id": "Regulatory Approval",
+            "label": "Regulatory Approval",
+            "type": "activity",
+            "description": "Submitting for drug approval from authorities"
+        },
+        {
+            "id": "Clinical Trial Design",
+            "label": "Clinical Trial Design",
+            "type": "activity",
+            "description": "Designing the structure of clinical trials"
+        },
+        {
+            "id": "Production",
+            "label": "Production",
+            "type": "activity",
+            "description": "Manufacturing medicines locally"
+        },
+        {
+            "id": "Quality Control",
+            "label": "Quality Control",
+            "type": "activity",
+            "description": "Testing products for compliance"
+        },
+        {
+            "id": "Packaging",
+            "label": "Packaging",
+            "type": "activity",
+            "description": "Packaging of finished products"
+        },
+        {
+            "id": "API Sourcing",
+            "label": "API Sourcing",
+            "type": "activity",
+            "description": "Sourcing Active Pharmaceutical Ingredients"
+        },
+        {
+            "id": "Training",
+            "label": "Training",
+            "type": "activity",
+            "description": "Training staff on production techniques"
+        },
+        {
+            "id": "Logistics",
+            "label": "Logistics",
+            "type": "activity",
+            "description": "Transporting products across the country"
+        },
+        {
+            "id": "Warehousing",
+            "label": "Warehousing",
+            "type": "activity",
+            "description": "Storing products before distribution"
+        },
+        {
+            "id": "Cold Chain Management",
+            "label": "Cold Chain Management",
+            "type": "activity",
+            "description": "Managing temperature-sensitive products"
+        },
+        {
+            "id": "Inventory Management",
+            "label": "Inventory Management",
+            "type": "activity",
+            "description": "Managing stock levels in warehouses"
+        },
+        {
+            "id": "Wholesale",
+            "label": "Wholesale",
+            "type": "activity",
+            "description": "Selling to pharmacies and hospitals"
+        },
+        {
+            "id": "Retail",
+            "label": "Retail",
+            "type": "activity",
+            "description": "Direct sales to consumers in pharmacies"
+        },
+        {
+            "id": "Online Sales",
+            "label": "Online Sales",
+            "type": "activity",
+            "description": "E-commerce platform for drug sales"
+        },
+        {
+            "id": "Exporting",
+            "label": "Exporting",
+            "type": "activity",
+            "description": "Selling products to neighboring countries"
+        },
+        {
+            "id": "Direct Sales",
+            "label": "Direct Sales",
+            "type": "activity",
+            "description": "Direct sales to clinics and health facilities"
+        },
+        {
+            "id": "Pharmacovigilance",
+            "label": "Pharmacovigilance",
+            "type": "activity",
+            "description": "Monitoring drug safety post-launch"
+        },
+        {
+            "id": "Adverse Event Reporting",
+            "label": "Adverse Event Reporting",
+            "type": "activity",
+            "description": "Collecting and reporting adverse events"
+        },
+        {
+            "id": "Market Research",
+            "label": "Market Research",
+            "type": "activity",
+            "description": "Understanding consumer preferences"
+        },
+        {
+            "id": "Product Recall Management",
+            "label": "Product Recall Management",
+            "type": "activity",
+            "description": "Managing product recalls if necessary"
+        },
+        {
+            "id": "Collaboration with Universities",
+            "label": "Collaboration with Universities",
+            "type": "activity",
+            "description": "Partnering for research initiatives"
+        },
+        {
+            "id": "Ethical Approval",
+            "label": "Ethical Approval",
+            "type": "activity",
+            "description": "Obtaining ethical approval for trials"
+        },
+        {
+            "id": "Maintenance",
+            "label": "Maintenance",
+            "type": "activity",
+            "description": "Regular maintenance of manufacturing equipment"
+        },
+        {
+            "id": "Waste Management",
+            "label": "Waste Management",
+            "type": "activity",
+            "description": "Proper disposal of pharmaceutical waste"
+        },
+        {
+            "id": "Compliance Audits",
+            "label": "Compliance Audits",
+            "type": "activity",
+            "description": "Ensuring compliance with regulations"
+        },
+        {
+            "id": "Trade Marketing",
+            "label": "Trade Marketing",
+            "type": "activity",
+            "description": "Promotional activities to support sales"
+        },
+        {
+            "id": "Customer Relationship Management",
+            "label": "Customer Relationship Management",
+            "type": "activity",
+            "description": "Managing relationships with healthcare providers"
+        },
+        {
+            "id": "Continuous Improvement",
+            "label": "Continuous Improvement",
+            "type": "activity",
+            "description": "Ongoing evaluation of processes and outcomes"
+        },
+        {
+            "id": "Market Entry Strategy",
+            "label": "Market Entry Strategy",
+            "type": "activity",
+            "description": "Developing strategies for entering new markets"
+        },
+        {
+            "id": "Product Development",
+            "label": "Product Development",
+            "type": "activity",
+            "description": "Developing new formulations"
+        },
+        {
+            "id": "Labeling",
+            "label": "Labeling",
+            "type": "activity",
+            "description": "Ensuring proper labeling of products"
+        },
+        {
+            "id": "Freight Forwarding",
+            "label": "Freight Forwarding",
+            "type": "activity",
+            "description": "Managing international shipments"
+        },
+        {
+            "id": "Key Account Management",
+            "label": "Key Account Management",
+            "type": "activity",
+            "description": "Managing major customer accounts"
+        },
+        {
+            "id": "Risk Management",
+            "label": "Risk Management",
+            "type": "activity",
+            "description": "Identifying and mitigating risks"
+        },
+        {
+            "id": "Networking with Stakeholders",
+            "label": "Networking with Stakeholders",
+            "type": "activity",
+            "description": "Engaging with industry stakeholders"
+        },
+        {
+            "id": "Production Planning",
+            "label": "Production Planning",
+            "type": "activity",
+            "description": "Planning production schedules"
+        },
+        {
+            "id": "Contract Management",
+            "label": "Contract Management",
+            "type": "activity",
+            "description": "Managing contracts with distributors"
+        },
+        {
+            "id": "Product Training",
+            "label": "Product Training",
+            "type": "activity",
+            "description": "Training staff on product features"
+        },
+        {
+            "id": "Sales Forecasting",
+            "label": "Sales Forecasting",
+            "type": "activity",
+            "description": "Analyzing sales data for future predictions"
+        },
+        {
+            "id": "Stakeholder Feedback",
+            "label": "Stakeholder Feedback",
+            "type": "activity",
+            "description": "Collecting feedback from healthcare providers"
+        },
+        {
+            "id": "Innovation Workshops",
+            "label": "Innovation Workshops",
+            "type": "activity",
+            "description": "Conducting workshops for new ideas"
+        },
+        {
+            "id": "Supply Chain Management",
+            "label": "Supply Chain Management",
+            "type": "activity",
+            "description": "Managing the supply chain for efficiency"
+        },
+        {
+            "id": "Distribution Strategy",
+            "label": "Distribution Strategy",
+            "type": "activity",
+            "description": "Developing strategies for efficient distribution"
+        },
+        {
+            "id": "Pricing Strategy",
+            "label": "Pricing Strategy",
+            "type": "activity",
+            "description": "Setting competitive prices for products"
+        },
+        {
+            "id": "Community Engagement",
+            "label": "Community Engagement",
+            "type": "activity",
+            "description": "Engaging with the community on health issues"
+        },
+        {
+            "id": "Technology Transfer",
+            "label": "Technology Transfer",
+            "type": "activity",
+            "description": "Transferring technology from labs to production"
+        }
+    ],
+    "edges": [
+        {
+            "source": "Research & Development",
+            "target": "Drug Discovery",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Clinical Trials",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Preclinical Studies",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Regulatory Approval",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Clinical Trial Design",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Production",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Quality Control",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Packaging",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "API Sourcing",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Training",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Distribution",
+            "target": "Logistics",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Distribution",
+            "target": "Warehousing",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Distribution",
+            "target": "Cold Chain Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Distribution",
+            "target": "Inventory Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Wholesale",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Retail",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Online Sales",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Exporting",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Direct Sales",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Post-Market",
+            "target": "Pharmacovigilance",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Post-Market",
+            "target": "Adverse Event Reporting",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Post-Market",
+            "target": "Market Research",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Post-Market",
+            "target": "Product Recall Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Collaboration with Universities",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Ethical Approval",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Maintenance",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Waste Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Distribution",
+            "target": "Compliance Audits",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Trade Marketing",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Customer Relationship Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Post-Market",
+            "target": "Continuous Improvement",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Market Entry Strategy",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Product Development",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Labeling",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Distribution",
+            "target": "Freight Forwarding",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Key Account Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Post-Market",
+            "target": "Risk Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Networking with Stakeholders",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Production Planning",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Distribution",
+            "target": "Contract Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Product Training",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Sales Forecasting",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Post-Market",
+            "target": "Stakeholder Feedback",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Innovation Workshops",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Supply Chain Management",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Distribution",
+            "target": "Distribution Strategy",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Sales",
+            "target": "Pricing Strategy",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Post-Market",
+            "target": "Community Engagement",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Technology Transfer",
+            "type": "stage_to_activity"
+        },
+        {
+            "source": "Research & Development",
+            "target": "Manufacturing",
+            "type": "main_flow"
+        },
+        {
+            "source": "Manufacturing",
+            "target": "Distribution",
+            "type": "main_flow"
+        },
+        {
+            "source": "Distribution",
+            "target": "Sales",
+            "type": "main_flow"
+        },
+        {
+            "source": "Sales",
+            "target": "Post-Market",
+            "type": "main_flow"
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+{
+  "nodes": 49,
+  "edges": 4,
+  "alerts": 51,
+  "ml_anomalies": 6,
+  "struct_anomalies": 41,
+  "rule_anomalies": 4
+}

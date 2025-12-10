@@ -1,0 +1,521 @@
+{
+  "nodes": [
+    {
+      "id": "stage_Research_&_Development",
+      "label": "Research & Development",
+      "type": "stage"
+    },
+    {
+      "id": "act_Drug_Discovery",
+      "label": "Drug Discovery",
+      "type": "activity"
+    },
+    {
+      "id": "act_Clinical_Trials",
+      "label": "Clinical Trials",
+      "type": "activity"
+    },
+    {
+      "id": "act_Preclinical_Studies",
+      "label": "Preclinical Studies",
+      "type": "activity"
+    },
+    {
+      "id": "act_Regulatory_Approval",
+      "label": "Regulatory Approval",
+      "type": "activity"
+    },
+    {
+      "id": "act_Clinical_Trial_Design",
+      "label": "Clinical Trial Design",
+      "type": "activity"
+    },
+    {
+      "id": "act_Market_Entry_Strategy",
+      "label": "Market Entry Strategy",
+      "type": "activity"
+    },
+    {
+      "id": "act_Ethical_Approval",
+      "label": "Ethical Approval",
+      "type": "activity"
+    },
+    {
+      "id": "act_Collaboration_with_Universities",
+      "label": "Collaboration with Universities",
+      "type": "activity"
+    },
+    {
+      "id": "act_Innovation_Workshops",
+      "label": "Innovation Workshops",
+      "type": "activity"
+    },
+    {
+      "id": "act_Technology_Transfer",
+      "label": "Technology Transfer",
+      "type": "activity"
+    },
+    {
+      "id": "act_Networking_with_Stakeholders",
+      "label": "Networking with Stakeholders",
+      "type": "activity"
+    },
+    {
+      "id": "stage_Manufacturing",
+      "label": "Manufacturing",
+      "type": "stage"
+    },
+    {
+      "id": "act_API_Sourcing",
+      "label": "API Sourcing",
+      "type": "activity"
+    },
+    {
+      "id": "act_Waste_Management",
+      "label": "Waste Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Training",
+      "label": "Training",
+      "type": "activity"
+    },
+    {
+      "id": "act_Quality_Control",
+      "label": "Quality Control",
+      "type": "activity"
+    },
+    {
+      "id": "act_Maintenance",
+      "label": "Maintenance",
+      "type": "activity"
+    },
+    {
+      "id": "act_Production_Planning",
+      "label": "Production Planning",
+      "type": "activity"
+    },
+    {
+      "id": "act_Product_Development",
+      "label": "Product Development",
+      "type": "activity"
+    },
+    {
+      "id": "act_Labeling",
+      "label": "Labeling",
+      "type": "activity"
+    },
+    {
+      "id": "act_Supply_Chain_Management",
+      "label": "Supply Chain Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Packaging",
+      "label": "Packaging",
+      "type": "activity"
+    },
+    {
+      "id": "act_Production",
+      "label": "Production",
+      "type": "activity"
+    },
+    {
+      "id": "stage_Distribution",
+      "label": "Distribution",
+      "type": "stage"
+    },
+    {
+      "id": "act_Warehousing",
+      "label": "Warehousing",
+      "type": "activity"
+    },
+    {
+      "id": "act_Distribution_Strategy",
+      "label": "Distribution Strategy",
+      "type": "activity"
+    },
+    {
+      "id": "act_Contract_Management",
+      "label": "Contract Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Compliance_Audits",
+      "label": "Compliance Audits",
+      "type": "activity"
+    },
+    {
+      "id": "act_Inventory_Management",
+      "label": "Inventory Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Cold_Chain_Management",
+      "label": "Cold Chain Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Freight_Forwarding",
+      "label": "Freight Forwarding",
+      "type": "activity"
+    },
+    {
+      "id": "act_Logistics",
+      "label": "Logistics",
+      "type": "activity"
+    },
+    {
+      "id": "stage_Sales",
+      "label": "Sales",
+      "type": "stage"
+    },
+    {
+      "id": "act_Retail",
+      "label": "Retail",
+      "type": "activity"
+    },
+    {
+      "id": "act_Wholesale",
+      "label": "Wholesale",
+      "type": "activity"
+    },
+    {
+      "id": "act_Online_Sales",
+      "label": "Online Sales",
+      "type": "activity"
+    },
+    {
+      "id": "act_Direct_Sales",
+      "label": "Direct Sales",
+      "type": "activity"
+    },
+    {
+      "id": "act_Pricing_Strategy",
+      "label": "Pricing Strategy",
+      "type": "activity"
+    },
+    {
+      "id": "act_Key_Account_Management",
+      "label": "Key Account Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Sales_Forecasting",
+      "label": "Sales Forecasting",
+      "type": "activity"
+    },
+    {
+      "id": "act_Customer_Relationship_Management",
+      "label": "Customer Relationship Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Trade_Marketing",
+      "label": "Trade Marketing",
+      "type": "activity"
+    },
+    {
+      "id": "act_Exporting",
+      "label": "Exporting",
+      "type": "activity"
+    },
+    {
+      "id": "act_Product_Training",
+      "label": "Product Training",
+      "type": "activity"
+    },
+    {
+      "id": "stage_Post-Market",
+      "label": "Post-Market",
+      "type": "stage"
+    },
+    {
+      "id": "act_Continuous_Improvement",
+      "label": "Continuous Improvement",
+      "type": "activity"
+    },
+    {
+      "id": "act_Market_Research",
+      "label": "Market Research",
+      "type": "activity"
+    },
+    {
+      "id": "act_Product_Recall_Management",
+      "label": "Product Recall Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Pharmacovigilance",
+      "label": "Pharmacovigilance",
+      "type": "activity"
+    },
+    {
+      "id": "act_Adverse_Event_Reporting",
+      "label": "Adverse Event Reporting",
+      "type": "activity"
+    },
+    {
+      "id": "act_Stakeholder_Feedback",
+      "label": "Stakeholder Feedback",
+      "type": "activity"
+    },
+    {
+      "id": "act_Risk_Management",
+      "label": "Risk Management",
+      "type": "activity"
+    },
+    {
+      "id": "act_Community_Engagement",
+      "label": "Community Engagement",
+      "type": "activity"
+    }
+  ],
+  "edges": [
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Drug_Discovery",
+      "label": "Drug Discovery"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Clinical_Trials",
+      "label": "Clinical Trials"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Preclinical_Studies",
+      "label": "Preclinical Studies"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Regulatory_Approval",
+      "label": "Regulatory Approval"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Clinical_Trial_Design",
+      "label": "Clinical Trial Design"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Market_Entry_Strategy",
+      "label": "Market Entry Strategy"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Ethical_Approval",
+      "label": "Ethical Approval"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Collaboration_with_Universities",
+      "label": "Collaboration with Universities"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Innovation_Workshops",
+      "label": "Innovation Workshops"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Technology_Transfer",
+      "label": "Technology Transfer"
+    },
+    {
+      "source": "stage_Research_&_Development",
+      "target": "act_Networking_with_Stakeholders",
+      "label": "Networking with Stakeholders"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_API_Sourcing",
+      "label": "API Sourcing"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Waste_Management",
+      "label": "Waste Management"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Training",
+      "label": "Training"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Quality_Control",
+      "label": "Quality Control"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Maintenance",
+      "label": "Maintenance"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Production_Planning",
+      "label": "Production Planning"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Product_Development",
+      "label": "Product Development"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Labeling",
+      "label": "Labeling"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Supply_Chain_Management",
+      "label": "Supply Chain Management"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Packaging",
+      "label": "Packaging"
+    },
+    {
+      "source": "stage_Manufacturing",
+      "target": "act_Production",
+      "label": "Production"
+    },
+    {
+      "source": "stage_Distribution",
+      "target": "act_Warehousing",
+      "label": "Warehousing"
+    },
+    {
+      "source": "stage_Distribution",
+      "target": "act_Distribution_Strategy",
+      "label": "Distribution Strategy"
+    },
+    {
+      "source": "stage_Distribution",
+      "target": "act_Contract_Management",
+      "label": "Contract Management"
+    },
+    {
+      "source": "stage_Distribution",
+      "target": "act_Compliance_Audits",
+      "label": "Compliance Audits"
+    },
+    {
+      "source": "stage_Distribution",
+      "target": "act_Inventory_Management",
+      "label": "Inventory Management"
+    },
+    {
+      "source": "stage_Distribution",
+      "target": "act_Cold_Chain_Management",
+      "label": "Cold Chain Management"
+    },
+    {
+      "source": "stage_Distribution",
+      "target": "act_Freight_Forwarding",
+      "label": "Freight Forwarding"
+    },
+    {
+      "source": "stage_Distribution",
+      "target": "act_Logistics",
+      "label": "Logistics"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Retail",
+      "label": "Retail"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Wholesale",
+      "label": "Wholesale"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Online_Sales",
+      "label": "Online Sales"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Direct_Sales",
+      "label": "Direct Sales"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Pricing_Strategy",
+      "label": "Pricing Strategy"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Key_Account_Management",
+      "label": "Key Account Management"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Sales_Forecasting",
+      "label": "Sales Forecasting"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Customer_Relationship_Management",
+      "label": "Customer Relationship Management"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Trade_Marketing",
+      "label": "Trade Marketing"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Exporting",
+      "label": "Exporting"
+    },
+    {
+      "source": "stage_Sales",
+      "target": "act_Product_Training",
+      "label": "Product Training"
+    },
+    {
+      "source": "stage_Post-Market",
+      "target": "act_Continuous_Improvement",
+      "label": "Continuous Improvement"
+    },
+    {
+      "source": "stage_Post-Market",
+      "target": "act_Market_Research",
+      "label": "Market Research"
+    },
+    {
+      "source": "stage_Post-Market",
+      "target": "act_Product_Recall_Management",
+      "label": "Product Recall Management"
+    },
+    {
+      "source": "stage_Post-Market",
+      "target": "act_Pharmacovigilance",
+      "label": "Pharmacovigilance"
+    },
+    {
+      "source": "stage_Post-Market",
+      "target": "act_Adverse_Event_Reporting",
+      "label": "Adverse Event Reporting"
+    },
+    {
+      "source": "stage_Post-Market",
+      "target": "act_Stakeholder_Feedback",
+      "label": "Stakeholder Feedback"
+    },
+    {
+      "source": "stage_Post-Market",
+      "target": "act_Risk_Management",
+      "label": "Risk Management"
+    },
+    {
+      "source": "stage_Post-Market",
+      "target": "act_Community_Engagement",
+      "label": "Community Engagement"
+    }
+  ]
+}
