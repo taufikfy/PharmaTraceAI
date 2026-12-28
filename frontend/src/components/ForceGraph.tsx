@@ -20,7 +20,7 @@ export default function ForceGraph({ data, onSelectStage, width = 900, height = 
     const w = width;
     const h = height;
 
-    const nodes = data.nodes.map((n) => ({ id: n.id, ...n }));
+    const nodes = data.nodes.map((n) => ({ ...n }));
     const links = data.edges.map((e) => ({ source: e.from, target: e.to, value: e.weight ?? 1, activities: e.activities ?? [] }));
 
     const color = d3.scaleOrdinal(d3.schemeCategory10 as any);
@@ -86,7 +86,9 @@ export default function ForceGraph({ data, onSelectStage, width = 900, height = 
     node.select('circle').attr('stroke', (d: any) => anomalous.has(d.id) ? '#ff4d4f' : '#0f172a')
       .attr('stroke-width', (d: any) => anomalous.has(d.id) ? 3 : 0.6);
 
-    return () => sim.stop();
+    return () => {
+      sim.stop();
+    };
   }, [data, width, height, onSelectStage, anomalies]);
 
   return <svg ref={ref} />;

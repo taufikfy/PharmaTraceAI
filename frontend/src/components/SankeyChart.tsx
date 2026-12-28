@@ -83,7 +83,7 @@ export default function SankeyChart({ data, width = 900, height = 520, onSelectS
       .attr('height', (d: any) => Math.max(12, d.y1 - d.y0))
       .attr('width', (d: any) => Math.max(12, d.x1 - d.x0))
       .attr('rx', 6)
-      .attr('fill', (d: any) => color(String(d.id)))
+      .attr('fill', (d: any) => String(color(String(d.id))))
       .attr('stroke', '#0f172a')
       .attr('stroke-width', 0.6)
       .on('click', (e, d: any) => {
