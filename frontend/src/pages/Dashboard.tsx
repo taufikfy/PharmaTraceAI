@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import MetricCard from '../components/MetricCard';
 import {
@@ -63,18 +63,38 @@ export default function Dashboard() {
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [justRefreshed, setJustRefreshed] = useState(false);
+  const feedbackTimerRef = useRef<number | null>(null);
 
   const loadAll = async (isManual = false) => {
-    if (isManual) setRefreshing(true);
+    if (isManual) {
+      setRefreshing(true);
+      setJustRefreshed(false);
+    }
     try {
+      const minSpin = isManual
+        ? new Promise((resolve) => setTimeout(resolve, 380))
+        : Promise.resolve();
       const [m, g, a] = await Promise.all([
         fetchMetrics(),
         fetchGraph(),
         fetchAlerts(),
+        minSpin,
       ]);
       setMetrics(m);
       setGraph(g);
       setAlerts(a);
+      setLastUpdated(new Date());
+      if (isManual) {
+        setJustRefreshed(true);
+        if (feedbackTimerRef.current) {
+          window.clearTimeout(feedbackTimerRef.current);
+        }
+        feedbackTimerRef.current = window.setTimeout(() => {
+          setJustRefreshed(false);
+        }, 2000);
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -83,6 +103,11 @@ export default function Dashboard() {
 
   useEffect(() => {
     loadAll();
+    return () => {
+      if (feedbackTimerRef.current) {
+        window.clearTimeout(feedbackTimerRef.current);
+      }
+    };
   }, []);
 
   const stageSummary = useMemo(
@@ -162,6 +187,12 @@ export default function Dashboard() {
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
             Supply Chain Health Overview
           </h2>
+          {lastUpdated && (
+            <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-slate-500 font-mono tabular-nums">
+              <ClockIcon className="w-3.5 h-3.5 text-slate-400" />
+              Last updated {lastUpdated.toLocaleTimeString()}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -169,10 +200,22 @@ export default function Dashboard() {
             type="button"
             onClick={() => loadAll(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition-all disabled:opacity-60"
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold shadow-sm transition-all disabled:opacity-60 ${
+              justRefreshed
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+            }`}
           >
-            <RefreshIcon className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-            Refresh
+            <RefreshIcon
+              className={`w-3.5 h-3.5 ${
+                refreshing
+                  ? 'animate-spin text-teal-600'
+                  : justRefreshed
+                  ? 'text-emerald-600'
+                  : ''
+              }`}
+            />
+            {refreshing ? 'Refreshing...' : justRefreshed ? 'Updated ✓' : 'Refresh'}
           </button>
 
           <Link

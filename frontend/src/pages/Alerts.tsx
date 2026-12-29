@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchAlerts } from '../lib/api';
 import type { AlertItem, AlertSeverity } from '../types.d';
 import {
@@ -44,13 +44,30 @@ export default function Alerts() {
   const [filter, setFilter] = useState<FilterTab>('all');
   const [query, setQuery] = useState('');
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [justSynced, setJustSynced] = useState(false);
+  const feedbackTimerRef = useRef<number | null>(null);
 
   const loadAlerts = useCallback(async (isManual = false) => {
-    if (isManual) setRefreshing(true);
+    if (isManual) {
+      setRefreshing(true);
+      setJustSynced(false);
+    }
     try {
-      const data = await fetchAlerts();
+      const minSpin = isManual
+        ? new Promise((resolve) => setTimeout(resolve, 380))
+        : Promise.resolve();
+      const [data] = await Promise.all([fetchAlerts(), minSpin]);
       setAlerts(data);
       setLastUpdated(new Date());
+      if (isManual) {
+        setJustSynced(true);
+        if (feedbackTimerRef.current) {
+          window.clearTimeout(feedbackTimerRef.current);
+        }
+        feedbackTimerRef.current = window.setTimeout(() => {
+          setJustSynced(false);
+        }, 2000);
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -60,7 +77,12 @@ export default function Alerts() {
   useEffect(() => {
     loadAlerts();
     const interval = setInterval(() => loadAlerts(false), 10_000);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (feedbackTimerRef.current) {
+        window.clearTimeout(feedbackTimerRef.current);
+      }
+    };
   }, [loadAlerts]);
 
   const counts = useMemo(() => {
@@ -202,12 +224,22 @@ export default function Alerts() {
             type="button"
             onClick={() => loadAlerts(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-60"
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all disabled:opacity-60 ${
+              justSynced
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+            }`}
           >
             <RefreshIcon
-              className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`}
+              className={`w-3.5 h-3.5 ${
+                refreshing
+                  ? 'animate-spin text-teal-600'
+                  : justSynced
+                  ? 'text-emerald-600'
+                  : ''
+              }`}
             />
-            Sync
+            {refreshing ? 'Syncing...' : justSynced ? 'Synced ✓' : 'Sync'}
           </button>
         </div>
       </div>
