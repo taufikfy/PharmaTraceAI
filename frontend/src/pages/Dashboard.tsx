@@ -312,22 +312,22 @@ export default function Dashboard() {
                   key={stageName}
                   className="p-3.5 rounded-xl bg-slate-50/70 hover:bg-slate-50 border border-slate-200/60 transition-colors"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
                       <span className="w-6 h-6 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 flex items-center justify-center shrink-0">
                         0{idx + 1}
                       </span>
-                      <span className="font-semibold text-sm text-slate-800 truncate">
+                      <span className="font-semibold text-[13px] sm:text-sm text-slate-800 truncate">
                         {stageName}
                       </span>
                       <span
-                        className={`hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium border ${style.pill}`}
+                        className={`hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium border shrink-0 ${style.pill}`}
                       >
                         {st.activities.length} activities
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2.5 text-xs tabular-nums">
+                    <div className="flex items-center gap-1.5 sm:gap-2.5 text-xs tabular-nums shrink-0">
                       {stageAlerts > 0 && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200/70 font-semibold">
                           {stageAlerts} alert{stageAlerts > 1 ? 's' : ''}
@@ -403,7 +403,7 @@ export default function Dashboard() {
               </p>
             </div>
           ) : (
-            <div className="space-y-3 flex-1 overflow-y-auto max-h-[470px] pr-1">
+            <div className="space-y-3 flex-1 lg:overflow-y-auto lg:max-h-[470px] lg:pr-1">
               {prioritizedAlerts.map((a) => (
                 <div
                   key={a.id}

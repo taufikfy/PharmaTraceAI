@@ -5,9 +5,10 @@ type IconProps = {
 };
 
 export function LogoMark({ className = 'w-6 h-6' }: IconProps) {
+  const gradId = React.useId();
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="url(#pt-grad)" />
+      <rect width="32" height="32" rx="9" fill={`url(#${gradId})`} />
       <path
         d="M9 17.5h3.5l2-5 3 9 2-4H23"
         stroke="white"
@@ -18,7 +19,7 @@ export function LogoMark({ className = 'w-6 h-6' }: IconProps) {
       <circle cx="9" cy="17.5" r="1.5" fill="white" />
       <circle cx="23" cy="17.5" r="1.5" fill="white" />
       <defs>
-        <linearGradient id="pt-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradId} x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
           <stop stopColor="#0d9488" />
           <stop offset="1" stopColor="#2563eb" />
         </linearGradient>

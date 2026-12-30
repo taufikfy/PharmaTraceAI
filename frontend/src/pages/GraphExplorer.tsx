@@ -166,8 +166,8 @@ export default function GraphExplorer(): JSX.Element {
     const svg = d3.select(svgEl);
     svg.selectAll('*').remove();
 
-    const width = Math.max(760, containerWidth);
-    const height = 470;
+    const width = Math.max(640, containerWidth);
+    const height = containerWidth < 640 ? 360 : 470;
 
     svg
       .attr('viewBox', `0 0 ${width} ${height}`)
@@ -239,7 +239,7 @@ export default function GraphExplorer(): JSX.Element {
     zoomBehaviorRef.current = zoom;
     svg.call(zoom);
 
-    const padX = 95;
+    const padX = width < 720 ? 64 : 95;
     const centerY = height / 2 - 12;
 
     const xScale = d3
@@ -540,7 +540,7 @@ export default function GraphExplorer(): JSX.Element {
             ) : (
               <svg
                 ref={svgRef}
-                className="w-full min-w-[680px] h-[320px] sm:h-[470px] block"
+                className="w-full min-w-[640px] h-[320px] sm:h-[470px] block"
               />
             )}
           </div>
@@ -613,7 +613,7 @@ export default function GraphExplorer(): JSX.Element {
 
               {/* Stage-specific Alerts */}
               {activeStageAlerts.length > 0 && (
-                <div className="rounded-xl bg-rose-50/70 border border-rose-200/70 p-3 space-y-2 max-h-32 overflow-y-auto">
+                <div className="rounded-xl bg-rose-50/70 border border-rose-200/70 p-3 space-y-2 xl:max-h-36 xl:overflow-y-auto">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-700">
                     <AlertIcon className="w-3.5 h-3.5" />
                     {activeStageAlerts.length} Stage Alert
