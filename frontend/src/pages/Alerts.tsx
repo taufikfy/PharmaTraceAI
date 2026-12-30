@@ -201,14 +201,14 @@ export default function Alerts() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70">
+          <div className="inline-flex max-w-full overflow-x-auto p-1 rounded-xl bg-slate-100 border border-slate-200/70">
             {(['all', 'high', 'medium', 'low', 'info'] as FilterTab[]).map(
               (tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setFilter(tab)}
-                  className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-all ${
+                  className={`shrink-0 px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-all ${
                     filter === tab
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-500 hover:text-slate-800'

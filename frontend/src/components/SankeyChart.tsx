@@ -44,8 +44,11 @@ export default function SankeyChart({ data, width = 900, height = 520, onSelectS
 
     svg
       .attr('viewBox', `0 0 ${width} ${height}`)
+      .attr('preserveAspectRatio', 'xMidYMid meet')
       .style('width', '100%')
-      .style('height', '520px')
+      .style('height', 'auto')
+      .style('min-height', '260px')
+      .style('max-height', '520px')
       .style('font-family', 'Inter, system-ui, -apple-system, "Segoe UI", Roboto');
 
     const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);

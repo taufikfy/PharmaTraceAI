@@ -28,7 +28,7 @@ export default function Login({ onLogin }: { onLogin: (email: string) => void })
   };
 
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 bg-slate-950">
+    <div className="min-h-[100dvh] w-full grid grid-cols-1 lg:grid-cols-12 bg-slate-950">
       {/* Left Brand Showcase Panel (Desktop) */}
       <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 relative overflow-hidden flex-col justify-between p-12 text-white">
         {/* Ambient gradient orbs */}
@@ -97,7 +97,7 @@ export default function Login({ onLogin }: { onLogin: (email: string) => void })
       </div>
 
       {/* Right Authentication Form Panel */}
-      <div className="lg:col-span-6 xl:col-span-5 flex items-center justify-center p-6 sm:p-10 bg-slate-50 lg:rounded-l-[2rem] shadow-2xl">
+      <div className="lg:col-span-6 xl:col-span-5 flex items-center justify-center p-4 sm:p-10 bg-slate-50 lg:rounded-l-[2rem] shadow-2xl">
         <div className="w-full max-w-md animate-fade-up">
           {/* Mobile Brand Header */}
           <div className="lg:hidden flex items-center gap-3 mb-8">

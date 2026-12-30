@@ -444,7 +444,7 @@ export default function GraphExplorer(): JSX.Element {
   return (
     <div className="space-y-5 animate-fade-up">
       {/* Quick Stage Pill Selector (super handy on mobile & desktop) */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto pb-1 sm:pb-0 -mx-1 px-1">
         {MAIN_STAGES.map((stage) => {
           const isSelected = selectedStage === stage;
           const count = alertsByStage[stage]?.length ?? 0;
@@ -456,7 +456,7 @@ export default function GraphExplorer(): JSX.Element {
                 setSelectedStage(stage);
                 setSearchQuery('');
               }}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+              className={`shrink-0 inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
                 isSelected
                   ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
                   : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900'
@@ -483,8 +483,8 @@ export default function GraphExplorer(): JSX.Element {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Interactive Canvas Card */}
         <div className="xl:col-span-8 bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-4 text-xs text-slate-500">
+          <div className="px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
                 <span className="w-2.5 h-2.5 rounded-full bg-teal-500" />
                 Stage Node
@@ -492,6 +492,9 @@ export default function GraphExplorer(): JSX.Element {
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full ring-2 ring-rose-500 bg-white" />
                 Alert Flagged
+              </span>
+              <span className="sm:hidden text-[11px] text-slate-400">
+                Swipe horizontally &amp; tap stage
               </span>
               <span className="hidden sm:inline text-slate-400">
                 Scroll to zoom • Drag to pan • Click stage to inspect
@@ -531,13 +534,13 @@ export default function GraphExplorer(): JSX.Element {
             className="relative w-full bg-slate-50/60 bg-grid-pattern overflow-x-auto"
           >
             {loading ? (
-              <div className="h-[470px] flex items-center justify-center text-sm text-slate-400">
+              <div className="h-[320px] sm:h-[470px] flex items-center justify-center text-sm text-slate-400">
                 Rendering supply chain topology...
               </div>
             ) : (
               <svg
                 ref={svgRef}
-                className="w-full min-w-[680px] h-[420px] sm:h-[470px] block"
+                className="w-full min-w-[680px] h-[320px] sm:h-[470px] block"
               />
             )}
           </div>
@@ -579,30 +582,30 @@ export default function GraphExplorer(): JSX.Element {
               </p>
             </div>
           ) : (
-            <div className="flex-1 flex flex-col min-h-0 p-5 gap-4">
+            <div className="flex-1 flex flex-col min-h-0 p-3.5 sm:p-5 gap-3.5 sm:gap-4">
               {/* Stage KPI Strip */}
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/60">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                     Cost
                   </div>
-                  <div className="mt-1 font-mono text-sm font-bold text-slate-900 tabular-nums truncate">
+                  <div className="mt-1 font-mono text-xs sm:text-sm font-bold text-slate-900 tabular-nums truncate">
                     {formatCurrencyCompact(activeStage.cost)}
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/60">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                     Revenue
                   </div>
-                  <div className="mt-1 font-mono text-sm font-bold text-emerald-700 tabular-nums truncate">
+                  <div className="mt-1 font-mono text-xs sm:text-sm font-bold text-emerald-700 tabular-nums truncate">
                     {formatCurrencyCompact(activeStage.revenue)}
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/60">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                     Lead Time
                   </div>
-                  <div className="mt-1 font-mono text-sm font-bold text-slate-900 tabular-nums truncate">
+                  <div className="mt-1 font-mono text-xs sm:text-sm font-bold text-slate-900 tabular-nums truncate">
                     {formatNumber(Math.round(activeStage.time))}d
                   </div>
                 </div>
