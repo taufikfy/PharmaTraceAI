@@ -1,16 +1,16 @@
 # backend/app/main.py
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel  # bisa dipakai nanti kalau perlu model request/response
+import csv
+import io
 import json
 import os
 import re
-import pandas as pd
-from datetime import datetime
+from datetime import datetime, timezone
 
-from app.anomaly import detect_stage_alerts  # pakai rules anomaly.py
+from app.anomaly import detect_stage_alerts
 
-app = FastAPI()
+app = FastAPI(title="PharmaTrace AI API")
 
 # ===========================
 # CORS
@@ -24,13 +24,12 @@ app.add_middleware(
 )
 
 # ===========================
-# PATH DATA
+# PATH DATA (Vercel read-only safe)
 # ===========================
-DATA_DIR = "app/data"
-os.makedirs(DATA_DIR, exist_ok=True)
-
-NODES_FILE = os.path.join(DATA_DIR, "nodes.json")
-EDGES_FILE = os.path.join(DATA_DIR, "edges.json")
+BUNDLED_DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+IS_VERCEL = bool(os.getenv("VERCEL"))
+WRITABLE_DATA_DIR = "/tmp/pharmatrace_data" if IS_VERCEL else BUNDLED_DATA_DIR
+os.makedirs(WRITABLE_DATA_DIR, exist_ok=True)
 
 MAIN_STAGES = [
     "Research & Development",
@@ -44,7 +43,20 @@ MAIN_STAGES = [
 # ===========================
 # UTIL
 # ===========================
-def load_json(path):
+def _resolve_read_path(filename: str) -> str:
+    writable_path = os.path.join(WRITABLE_DATA_DIR, filename)
+    if os.path.exists(writable_path):
+        return writable_path
+    return os.path.join(BUNDLED_DATA_DIR, filename)
+
+
+def _resolve_write_path(filename: str) -> str:
+    os.makedirs(WRITABLE_DATA_DIR, exist_ok=True)
+    return os.path.join(WRITABLE_DATA_DIR, filename)
+
+
+def load_json(filename: str):
+    path = _resolve_read_path(filename)
     if not os.path.exists(path):
         return []
     try:
@@ -55,13 +67,8 @@ def load_json(path):
 
 
 def build_graph_from_files() -> dict:
-    """
-    Graph untuk anomaly detector:
-    pakai raw nodes & raw edges apa adanya dari file,
-    supaya field seperti Supplier / DelayDays / Complaints tetap ada.
-    """
-    raw_nodes = load_json(NODES_FILE) or []
-    raw_edges = load_json(EDGES_FILE) or []
+    raw_nodes = load_json("nodes.json") or []
+    raw_edges = load_json("edges.json") or []
     return {"nodes": raw_nodes, "edges": raw_edges}
 
 
@@ -69,65 +76,39 @@ def build_graph_from_files() -> dict:
 # HELPER: PARSE ANGKA ROBUST
 # ===========================
 def parse_number(value) -> float:
-    """
-    Ubah berbagai format angka (dengan currency, koma, titik) ke float.
-
-    Contoh yg di-handle:
-    - 1200000
-    - "1,200,000"
-    - "1.200.000"
-    - "GHS 1,200,000"
-    - "1,200,000.50"
-    - "1.200.000,50"
-    """
     if value is None:
         return 0.0
 
-    # Kalau sudah numeric, langsung convert
     if isinstance(value, (int, float)):
         try:
-            return float(value)
+            f = float(value)
+            return 0.0 if f != f else f  # guard NaN
         except Exception:
             return 0.0
 
     s = str(value).strip()
-    if s == "":
+    if s == "" or s.lower() == "nan":
         return 0.0
 
-    # ambil hanya digit, koma, titik, minus
     cleaned = re.sub(r"[^0-9,\.\-]", "", s)
-
-    if cleaned == "" or cleaned == "-" or cleaned == "--":
+    if cleaned in ("", "-", "--"):
         return 0.0
 
-    # CASE 1: hanya koma, tidak ada titik
     if "," in cleaned and "." not in cleaned:
-        # asumsi koma = pemisah ribuan -> hapus koma
         cleaned = cleaned.replace(",", "")
-
-    # CASE 2: hanya titik, tidak ada koma
     elif "." in cleaned and "," not in cleaned:
         parts = cleaned.split(".")
         if len(parts) > 2:
-            # banyak titik: anggap semua titik kecuali terakhir = pemisah ribuan
             cleaned = "".join(parts[:-1]) + "." + parts[-1]
-        # kalau cuma satu titik -> langsung dipakai sebagai desimal
-
-    # CASE 3: ada koma dan titik sekaligus
     elif "," in cleaned and "." in cleaned:
         last_comma = cleaned.rfind(",")
         last_dot = cleaned.rfind(".")
         if last_comma > last_dot:
-            # koma di belakang -> anggap koma = desimal
-            # hapus semua titik (pemisah ribuan), koma terakhir jadi titik
             cleaned = cleaned.replace(".", "")
-            # ganti hanya koma terakhir menjadi titik
             idx = cleaned.rfind(",")
             cleaned = cleaned[:idx] + "." + cleaned[idx + 1:]
-            # hapus koma lain (kalau masih ada)
             cleaned = cleaned.replace(",", "")
         else:
-            # titik di belakang -> anggap titik = desimal, koma = ribuan
             cleaned = cleaned.replace(",", "")
 
     try:
@@ -136,24 +117,74 @@ def parse_number(value) -> float:
         return 0.0
 
 
+def _is_empty(val) -> bool:
+    if val is None:
+        return True
+    s = str(val).strip()
+    return s == "" or s.lower() == "nan"
+
+
+def _parse_tabular_rows(raw_bytes: bytes, ext: str) -> list[dict]:
+    if ext == ".csv":
+        text = raw_bytes.decode("utf-8-sig", errors="replace")
+        reader = csv.DictReader(io.StringIO(text))
+        return [dict(row) for row in reader if any(not _is_empty(v) for v in row.values())]
+
+    if ext == ".xlsx":
+        try:
+            import openpyxl
+        except ImportError as exc:
+            raise HTTPException(
+                status_code=500,
+                detail="Parser XLSX (openpyxl) tidak tersedia di server.",
+            ) from exc
+
+        wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), read_only=True, data_only=True)
+        ws = wb.active
+        rows_iter = ws.iter_rows(values_only=True)
+        headers_raw = next(rows_iter, None)
+        if not headers_raw:
+            return []
+        headers = [str(h).strip() if h is not None else f"col_{i}" for i, h in enumerate(headers_raw)]
+        records: list[dict] = []
+        for values in rows_iter:
+            if not values or all(_is_empty(v) for v in values):
+                continue
+            row_dict = {
+                headers[i]: values[i] if i < len(values) else None
+                for i in range(len(headers))
+            }
+            records.append(row_dict)
+        wb.close()
+        return records
+
+    # Legacy .xls fallback if pandas is installed locally
+    try:
+        import pandas as pd  # type: ignore
+
+        df = pd.read_excel(io.BytesIO(raw_bytes))
+        return df.to_dict(orient="records")
+    except Exception as exc:
+        raise HTTPException(
+            status_code=400,
+            detail="Format .xls lama tidak didukung di mode cloud. Silakan simpan ulang sebagai .xlsx atau .csv.",
+        ) from exc
+
+
+# ===========================
+# /api/health
+# ===========================
+@app.get("/api/health")
+def health_check():
+    raw_nodes = load_json("nodes.json") or []
+    return {"ok": True, "nodes": len(raw_nodes), "serverless": IS_VERCEL}
+
+
 # ===========================
 # /api/upload  (Excel + CSV)
 # ===========================
 @app.post("/api/upload")
 async def upload_dataset(file: UploadFile = File(...)):
-    """
-    Upload dataset (CSV / XLS / XLSX), simpan ke nodes.json & edges.json.
-
-    Struktur node yang disimpan:
-      - id
-      - Activity
-      - Stage
-      - description
-      - cost
-      - revenue
-      - time
-      - optional: Supplier, DelayDays, Complaints (untuk anomaly)
-    """
     filename = file.filename or ""
     ext = os.path.splitext(filename)[1].lower()
 
@@ -164,21 +195,22 @@ async def upload_dataset(file: UploadFile = File(...)):
         )
 
     try:
-        if ext == ".csv":
-            df = pd.read_csv(file.file)
-        else:
-            df = pd.read_excel(file.file)
+        raw_bytes = await file.read()
+        rows = _parse_tabular_rows(raw_bytes, ext)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=400,
             detail=f"Gagal membaca file: {e}",
         )
 
-    # Normalisasi nama kolom
-    cols = {c.lower(): c for c in df.columns}
+    if not rows:
+        raise HTTPException(status_code=400, detail="File kosong atau tidak memiliki baris data.")
+
+    cols = {str(c).strip().lower(): c for c in rows[0].keys()}
 
     def col(*names):
-        """Ambil nama kolom asli dari beberapa kemungkinan nama."""
         for n in names:
             key = n.lower()
             if key in cols:
@@ -199,34 +231,35 @@ async def upload_dataset(file: UploadFile = File(...)):
     col_complaints = col("Complaints", "complaints")
 
     nodes = []
-    for idx, row in df.iterrows():
-        node_id = str(row[col_id]) if col_id else str(idx + 1)
+    for idx, row in enumerate(rows):
+        node_id = str(row[col_id]) if (col_id and not _is_empty(row.get(col_id))) else str(idx + 1)
         activity = (
-            str(row[col_activity])
-            if col_activity and not pd.isna(row[col_activity])
+            str(row[col_activity]).strip()
+            if (col_activity and not _is_empty(row.get(col_activity)))
             else f"Activity {idx + 1}"
         )
         stage = (
-            str(row[col_stage])
-            if col_stage and not pd.isna(row[col_stage])
+            str(row[col_stage]).strip()
+            if (col_stage and not _is_empty(row.get(col_stage)))
             else "Other"
         )
         desc = (
-            str(row[col_desc])
-            if col_desc and not pd.isna(row[col_desc])
+            str(row[col_desc]).strip()
+            if (col_desc and not _is_empty(row.get(col_desc)))
             else ""
         )
 
-        # ===== gunakan parser angka baru =====
-        cost = parse_number(row[col_cost]) if col_cost else 0.0
-        revenue = parse_number(row[col_revenue]) if col_revenue else 0.0
-        time_v = parse_number(row[col_time]) if col_time else 0.0
+        cost = parse_number(row.get(col_cost)) if col_cost else 0.0
+        revenue = parse_number(row.get(col_revenue)) if col_revenue else 0.0
+        time_v = parse_number(row.get(col_time)) if col_time else 0.0
 
         supplier = (
-            str(row[col_supplier]) if col_supplier and not pd.isna(row[col_supplier]) else None
+            str(row[col_supplier]).strip()
+            if (col_supplier and not _is_empty(row.get(col_supplier)))
+            else None
         )
-        delay_days = parse_number(row[col_delay]) if col_delay else 0.0
-        complaints = parse_number(row[col_complaints]) if col_complaints else 0.0
+        delay_days = parse_number(row.get(col_delay)) if col_delay else 0.0
+        complaints = parse_number(row.get(col_complaints)) if col_complaints else 0.0
 
         node_obj = {
             "id": node_id,
@@ -238,7 +271,6 @@ async def upload_dataset(file: UploadFile = File(...)):
             "time": time_v,
         }
 
-        # field utk anomaly
         if supplier is not None:
             node_obj["Supplier"] = supplier
         if col_delay:
@@ -248,16 +280,14 @@ async def upload_dataset(file: UploadFile = File(...)):
 
         nodes.append(node_obj)
 
-    # edges: dikosongkan, GraphExplorer akan buat default chain antar stage
     edges: list[dict] = []
 
-    with open(NODES_FILE, "w", encoding="utf-8") as f:
+    with open(_resolve_write_path("nodes.json"), "w", encoding="utf-8") as f:
         json.dump(nodes, f, ensure_ascii=False, indent=2)
 
-    with open(EDGES_FILE, "w", encoding="utf-8") as f:
+    with open(_resolve_write_path("edges.json"), "w", encoding="utf-8") as f:
         json.dump(edges, f, ensure_ascii=False, indent=2)
 
-    # Hitung alerts setelah upload
     graph = {"nodes": nodes, "edges": edges}
     alerts = detect_stage_alerts(graph)
 
@@ -274,19 +304,12 @@ async def upload_dataset(file: UploadFile = File(...)):
 # ===========================
 @app.get("/api/graph")
 def get_graph():
-    """
-    Frontend GraphExplorer EXPECT:
-      - nodes: list of activity-level nodes (id, Activity, Stage, description, cost, revenue, time, ...)
-      - edges: stage-level chain (from, to, weight) atau kosong (frontend akan chain sendiri)
-    """
-    raw_nodes = load_json(NODES_FILE) or []
-    raw_edges = load_json(EDGES_FILE) or []
+    raw_nodes = load_json("nodes.json") or []
+    raw_edges = load_json("edges.json") or []
 
-    # Kalau belum pernah upload, balikin kosong
     if not raw_nodes:
         return {"nodes": [], "edges": []}
 
-    # Pastikan tiap node punya field yang dibutuhkan frontend
     cleaned_nodes = []
     for n in raw_nodes:
         cleaned_nodes.append(
@@ -301,7 +324,6 @@ def get_graph():
             }
         )
 
-    # Edges: kalau file edges kosong, bikin default R&D → ... → Post-Market
     cleaned_edges = []
     if raw_edges:
         for e in raw_edges:
@@ -331,29 +353,35 @@ def get_graph():
 
 
 # ===========================
+# /api/node/{node_id}
+# ===========================
+@app.get("/api/node/{node_id}")
+def get_node_detail(node_id: str):
+    raw_nodes = load_json("nodes.json") or []
+    for n in raw_nodes:
+        if str(n.get("id")) == str(node_id):
+            return {
+                "id": str(n.get("id")),
+                "label": n.get("Activity") or str(node_id),
+                "type": n.get("Stage") or "-",
+                "stock": n.get("cost"),
+                "location": n.get("description") or "-",
+                "incoming": 1,
+                "outgoing": 1,
+                "riskScore": 0.4,
+            }
+    raise HTTPException(status_code=404, detail="Node not found")
+
+
+# ===========================
 # /api/alerts  (pakai anomaly.py)
 # ===========================
 @app.get("/api/alerts")
 def get_alerts():
-    """
-    Dipakai oleh:
-      - halaman Alerts
-      - panel Alerts di GraphExplorer
-
-    anomaly.detect_stage_alerts() saat ini return list dict
-    contoh:
-      { "stage": "Manufacturing", "message": "...", "level": "Medium" }
-
-    Di sini kita tambahkan:
-      - id: string
-      - severity: lower-case dari level
-      - timestamp: ISO string
-      - reason: alias message (buat GraphExplorer)
-    """
     graph = build_graph_from_files()
     raw_alerts = detect_stage_alerts(graph) or []
 
-    iso_now = datetime.utcnow().isoformat() + "Z"
+    iso_now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
     enriched = []
     for i, a in enumerate(raw_alerts):
@@ -365,13 +393,14 @@ def get_alerts():
             {
                 "id": f"alert-{i+1}",
                 "stage": stage,
-                "nodeId": stage,  # supaya GraphExplorer bisa pakai
+                "nodeId": a.get("nodeId") or stage,
+                "activity": a.get("activity"),
+                "type": a.get("type"),
                 "message": msg,
                 "reason": msg,
                 "level": level,
                 "severity": str(level).lower(),
                 "timestamp": a.get("timestamp", iso_now),
-                # optional score (0-1) kalau suatu saat mau dipakai
                 "score": a.get("score", 0.0),
             }
         )
@@ -384,15 +413,8 @@ def get_alerts():
 # ===========================
 @app.get("/api/metrics")
 def get_metrics():
-    """
-    Metrics untuk dashboard:
-    - nodes          : total nodes (dari nodes.json)
-    - edges          : total edges (dari edges.json, default 4 kalau kosong)
-    - alerts         : total active alerts (dari anomaly.py)
-    - recent_alerts  : beberapa alert terakhir
-    """
-    raw_nodes = load_json(NODES_FILE) or []
-    raw_edges = load_json(EDGES_FILE) or []
+    raw_nodes = load_json("nodes.json") or []
+    raw_edges = load_json("edges.json") or []
 
     graph = {"nodes": raw_nodes, "edges": raw_edges}
     alerts = detect_stage_alerts(graph) or []

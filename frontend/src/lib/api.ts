@@ -19,8 +19,15 @@ export const MAIN_STAGES: StageId[] = [
   'Post-Market',
 ];
 
-const API_BASE =
+const RAW_API_BASE =
   (import.meta as any).env?.VITE_API_BASE?.replace(/\/$/, '') || '';
+
+const isLocalhostUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(
+  RAW_API_BASE
+);
+
+const API_BASE =
+  (import.meta as any).env?.PROD && isLocalhostUrl ? '' : RAW_API_BASE;
 
 export const apiClient = axios.create({
   baseURL: API_BASE,

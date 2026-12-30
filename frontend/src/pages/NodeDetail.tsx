@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import axios from "axios";
+import { apiClient } from "../lib/api";
 
 export default function NodeDetail() {
   const { id } = useParams();
@@ -10,8 +10,8 @@ export default function NodeDetail() {
   useEffect(() => {
     if (!id) return;
 
-    axios
-      .get(`http://localhost:8000/api/node/${id}`)
+    apiClient
+      .get(`/api/node/${id}`)
       .then((res) => {
         setNode(res.data || null);
       })

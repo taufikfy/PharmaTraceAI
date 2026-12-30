@@ -1,0 +1,17 @@
+# Dependencies & virtualenvs
+node_modules/
+frontend/node_modules/
+.venv/
+venv/
+backend/.venv/
+gnn/.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Builds & env
+frontend/dist/
+.env
+frontend/.env
+*.local
+.DS_Store
